@@ -1,0 +1,38 @@
+/* Modern Font */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fc;
+}
+
+/* Custom Navbar */
+.bg-gradient-primary {
+    background: linear-gradient(90deg, #4e73df 0%, #224abe 100%);
+}
+
+/* Card Hover Effects */
+.card {
+    border: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* Smooth Fade In Animation */
+.fade-in {
+    animation: fadeIn 0.8s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Table Styling */
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: #888;
+}

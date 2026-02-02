@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-white fw-bold">
+        <i class="fas fa-history"></i> Transaction History
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in transactions %}
+                    <tr>
+                        <td class="ps-4">{{ t['date'] }}</td>
+                        <td class="fw-bold">{{ t['description'] }}</td>
+                        <td>
+                            <span class="badge rounded-pill bg-secondary">{{ t['category'] }}</span>
+                        </td>
+                        <td class="{{ 'text-success' if t['type'] == 'Income' else 'text-danger' }} fw-bold">
+                            {{ '+' if t['type'] == 'Income' else '-' }}${{ "%.2f"|format(t['amount']) }}
+                        </td>
+                        <td class="text-end pe-4">
+                            <form action="{{ url_for('delete_transaction', id=t['id']) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

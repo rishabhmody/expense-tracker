@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white fw-bold">
+                <i class="fas fa-plus-circle"></i> Add Transaction
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    
+                    <div class="mb-3 text-center">
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="type" id="typeExp" value="Expense" checked>
+                            <label class="btn btn-outline-danger" for="typeExp">Expense</label>
+                            
+                            <input type="radio" class="btn-check" name="type" id="typeInc" value="Income">
+                            <label class="btn btn-outline-success" for="typeInc">Income</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <input type="text" name="description" class="form-control" placeholder="e.g. Salary, Groceries" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Amount ($)</label>
+                            <input type="number" name="amount" step="0.01" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" name="date" class="form-control" id="datePicker" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Category</label>
+                        <select name="category" class="form-select">
+                            <option value="Food">Food & Dining</option>
+                            <option value="Transport">Transportation</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Salary">Salary / Income</option>
+                            <option value="Health">Health & Fitness</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set default date to today
+    document.getElementById('datePicker').valueAsDate = new Date();
+</script>
+{% endblock %}
